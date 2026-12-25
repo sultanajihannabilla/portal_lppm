@@ -3,7 +3,6 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,10 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: ['*']);
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-                $exceptions->report(function (\Throwable $e) {
-            error_log('PENYEBAB: ' . substr($e->getMessage(), 0, 300));
+        // sementara, buat lihat penyebab error
+        $exceptions->render(function (\Throwable $e) {
+            return response('PENYEBAB: ' . substr($e->getMessage(), 0, 300), 500);
         });
     })->create();

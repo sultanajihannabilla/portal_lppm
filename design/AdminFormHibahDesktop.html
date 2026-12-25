@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Form Tambah/Ubah Hibah — Portal LPPM Universitas Nusantara Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body min-h-screen flex">
+
+  <!-- Admin Sidebar (Shell parity with Admin Tabel Hibah) -->
+  <aside class="w-64 shrink-0 min-h-screen bg-light-primary text-light-on-primary flex flex-col justify-between border-r border-light-tertiary">
+    <div class="flex flex-col">
+      <div class="p-gutter-lg border-b border-light-tertiary flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded bg-light-tertiary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">Admin LPPM</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">Portal Pengelola</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Admin" class="p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#admin-hibah" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-light-tertiary hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+          <span data-design-text-token="label-lg">Data Hibah</span>
+        </a>
+        <a href="#form-hibah" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg border-l-4 border-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg">Tambah / Ubah Hibah</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-light-tertiary">
+      <a href="#login-admin" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-light-tertiary hover:text-light-on-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-md">Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-light-surface border-b border-light-outline-variant px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#admin-hibah" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Kembali</span>
+        </a>
+        <span class="text-light-outline-variant">|</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Form Tambah / Ubah Hibah</h1>
+      </div>
+    </header>
+
+    <main class="p-gutter-xl">
+      <section class="max-w-3xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl">
+        <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Judul Hibah</span>
+            <input
+              type="text"
+              value="Hibah Riset Terapan Energi Terbarukan"
+              placeholder="Masukkan judul lengkap skema hibah"
+              required
+              class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Jenis Hibah</span>
+              <select class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Penelitian" selected>Penelitian</option>
+                <option value="Pengabdian">Pengabdian</option>
+              </select>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pemberi Dana</span>
+              <input
+                type="text"
+                value="Kemendikbudristek (DRTPM)"
+                placeholder="Contoh: LPPM UNC / DRTPM"
+                required
+                class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Jumlah Dana (Rp)</span>
+              <input
+                type="text"
+                value="150.000.000"
+                inputmode="numeric"
+                placeholder="150.000.000"
+                required
+                class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Batas Pendaftaran</span>
+              <input
+                type="date"
+                value="2027-03-15"
+                required
+                class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Deskripsi &amp; Persyaratan Singkat</span>
+            <textarea
+              rows="4"
+              placeholder="Tuliskan ringkasan ruang lingkup serta syarat pengusul..."
+              class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >Skema pendanaan riset terapan bidang energi terbarukan bagi dosen tetap dengan luaran prototipe teruji dan publikasi jurnal nasional terakreditasi atau internasional.</textarea>
+          </label>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-md">
+            <a
+              href="#admin-hibah"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low"
+            >
+              <span data-design-text-token="label-lg">Batal</span>
+            </a>
+            <button
+              type="submit"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-tertiary"
+            >
+              <span data-design-text-token="label-lg">Simpan Data Hibah</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

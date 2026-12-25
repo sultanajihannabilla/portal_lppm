@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'PT Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'PT Serif', ui-serif, Georgia, serif;
+    --font-mono: 'PT Mono', ui-monospace, monospace;
+
+    --color-light-primary: #1b3a5c;
+    --color-light-primary-container: #d6e3f5;
+    --color-light-on-primary: #ffffff;
+    --color-light-on-primary-container: #102a43;
+    --color-light-secondary: #4a5e72;
+    --color-light-secondary-container: #dce6f2;
+    --color-light-tertiary: #2e4f73;
+    --color-light-surface: #f8f9fb;
+    --color-light-surface-container-low: #f1f4f8;
+    --color-light-surface-container-lowest: #ffffff;
+    --color-light-on-surface: #1a1c1e;
+    --color-light-on-surface-variant: #5a6470;
+    --color-light-outline-variant: #d3dbe3;
+    --color-accent: #c9a227;
+    --color-on-accent: #1a1c1e;
+    --color-accent-soft: #f5ecd0;
+    --color-on-accent-soft: #6b5310;
+    --color-success-container: #d9f0df;
+    --color-on-success-container: #1f5c35;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); }

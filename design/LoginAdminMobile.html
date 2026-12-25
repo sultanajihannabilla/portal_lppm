@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin (Mobile) — Portal LPPM Universitas Nusantara Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <div class="h-1 bg-accent w-full"></div>
+
+  <main class="flex-1 flex flex-col justify-center px-page-margin-mobile py-gutter-xl gap-gutter-md">
+    <a href="#beranda" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary self-start">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+    </a>
+
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+      <div class="bg-light-primary text-light-on-primary p-gutter-lg border-b-4 border-accent flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded bg-light-tertiary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">Login Admin LPPM</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Universitas Nusantara Cendekia</p>
+        </div>
+      </div>
+
+      <form class="p-gutter-lg flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email Institusi / NIP</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md pointer-events-none">mail</span>
+            <input
+              type="email"
+              placeholder="admin.lppm@unc.ac.id"
+              inputmode="email"
+              required
+              class="w-full rounded border border-light-outline bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+          </div>
+        </label>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kata Sandi</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md pointer-events-none">lock</span>
+            <input
+              id="admin-password"
+              type="password"
+              placeholder="Masukkan kata sandi"
+              autocomplete="current-password"
+              required
+              class="w-full rounded border border-light-outline bg-light-surface-container-lowest pl-10 pr-10 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+            <button
+              type="button"
+              aria-label="Tampilkan kata sandi"
+              onclick="togglePass()"
+              class="absolute right-gutter-sm p-gutter-xs text-light-on-surface-variant hover:text-light-primary"
+            >
+              <span id="pass-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button
+          type="submit"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg mt-gutter-xs"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span data-design-text-token="label-lg">Masuk ke Panel Admin</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function togglePass() {
+      const input = document.getElementById('admin-password');
+      const icon = document.getElementById('pass-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+</body>
+</html>

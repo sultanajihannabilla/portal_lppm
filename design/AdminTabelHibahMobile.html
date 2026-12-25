@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Tabel Data Hibah (Mobile) — Portal LPPM Universitas Nusantara Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Mobile Admin Header -->
+  <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b-2 border-accent">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-tertiary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">Admin LPPM</span>
+      </div>
+      <button
+        type="button"
+        aria-label="Buka menu admin"
+        onclick="document.getElementById('admin-drawer').classList.toggle('hidden')"
+        class="p-gutter-sm rounded bg-light-tertiary text-light-on-primary"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+    <nav id="admin-drawer" aria-label="Menu Admin Mobile" class="hidden bg-light-primary border-t border-light-tertiary px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#admin-hibah" class="px-gutter-sm py-gutter-xs rounded bg-light-tertiary text-accent font-label text-label-lg">Data Hibah</a>
+      <a href="#form-hibah" class="px-gutter-sm py-gutter-xs rounded text-light-primary-container font-label text-label-lg">Tambah / Ubah Hibah</a>
+      <a href="#login-admin" class="px-gutter-sm py-gutter-xs rounded text-light-primary-container font-label text-label-md">Keluar</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Data Hibah</h1>
+      <a
+        href="#form-tambah"
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        class="inline-flex items-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Tambah Hibah</span>
+      </a>
+    </div>
+
+    <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+      <table class="w-full text-left border-collapse min-w-[640px]">
+        <thead class="bg-light-primary text-light-on-primary">
+          <tr>
+            <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Judul Hibah</span></th>
+            <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Jenis</span></th>
+            <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Jumlah Dana</span></th>
+            <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Batas Daftar</span></th>
+            <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-right"><span data-design-text-token="label-md">Aksi</span></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          <tr>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface font-bold"><span data-design-text-token="body-sm">Hibah Riset Terapan Energi Terbarukan</span></td>
+            <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Penelitian</span></td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-primary tabular-nums"><span data-design-text-token="mono-md">Rp 150.000.000</span></td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface"><span data-design-text-token="body-sm">15 Mar 2027</span></td>
+            <td class="px-gutter-md py-gutter-sm text-right">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <a href="#ubah-1" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm"><span data-design-text-token="label-sm">Ubah</span></a>
+                <button type="button" onclick="this.closest('tr').remove()" class="px-gutter-sm py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-sm"><span data-design-text-token="label-sm">Hapus</span></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface font-bold"><span data-design-text-token="body-sm">Program Kemitraan Desa Pangan Mandiri</span></td>
+            <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="px-gutter-xs py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Pengabdian</span></td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-primary tabular-nums"><span data-design-text-token="mono-md">Rp 45.000.000</span></td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface"><span data-design-text-token="body-sm">28 Mar 2027</span></td>
+            <td class="px-gutter-md py-gutter-sm text-right">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <a href="#ubah-2" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm"><span data-design-text-token="label-sm">Ubah</span></a>
+                <button type="button" onclick="this.closest('tr').remove()" class="px-gutter-sm py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-sm"><span data-design-text-token="label-sm">Hapus</span></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface font-bold"><span data-design-text-token="body-sm">Hibah Penelitian Dasar Unggulan PT</span></td>
+            <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Penelitian</span></td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-primary tabular-nums"><span data-design-text-token="mono-md">Rp 120.000.000</span></td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface"><span data-design-text-token="body-sm">10 Apr 2027</span></td>
+            <td class="px-gutter-md py-gutter-sm text-right">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <a href="#ubah-3" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm"><span data-design-text-token="label-sm">Ubah</span></a>
+                <button type="button" onclick="this.closest('tr').remove()" class="px-gutter-sm py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-sm"><span data-design-text-token="label-sm">Hapus</span></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>

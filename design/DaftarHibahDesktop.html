@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Hibah — Portal LPPM Universitas Nusantara Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Gold Accent Strip & Navbar (Shell parity with Beranda) -->
+  <div class="h-1 bg-accent w-full"></div>
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#beranda" class="flex items-center gap-gutter-md">
+        <div class="w-11 h-11 rounded bg-light-primary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-tight">LPPM Universitas</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nusantara Cendekia</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-gutter-xl">
+        <a href="#beranda" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Beranda</a>
+        <a href="#daftar-hibah" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-gutter-xs">Daftar Hibah</a>
+        <a href="#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Berita &amp; Pengumuman</a>
+        <a href="#profil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Visi &amp; Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a
+          href="#login-admin"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg">Masuk Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-light-surface-container-low">
+    <section class="bg-light-primary text-light-on-primary border-b-4 border-accent">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">Daftar Hibah Penelitian &amp; Pengabdian</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container max-w-prose">
+          Telusuri skema pendanaan aktif tahun anggaran 2027 berdasarkan kategori penelitian maupun pengabdian kepada masyarakat.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-[1200px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Filter Bar -->
+      <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+        <div role="tablist" aria-label="Filter Jenis Hibah" class="flex items-center gap-gutter-sm">
+          <button
+            type="button"
+            data-filter="Semua"
+            onclick="filterHibah('Semua')"
+            class="filter-btn px-gutter-lg py-gutter-sm rounded font-label text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Semua</span>
+          </button>
+          <button
+            type="button"
+            data-filter="Penelitian"
+            onclick="filterHibah('Penelitian')"
+            class="filter-btn px-gutter-lg py-gutter-sm rounded font-label text-label-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-primary-container transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Penelitian</span>
+          </button>
+          <button
+            type="button"
+            data-filter="Pengabdian"
+            onclick="filterHibah('Pengabdian')"
+            class="filter-btn px-gutter-lg py-gutter-sm rounded font-label text-label-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-primary-container transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Pengabdian</span>
+          </button>
+        </div>
+        <span id="hibah-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Menampilkan 6 skema hibah</span>
+      </div>
+
+      <!-- Grant Cards Grid -->
+      <div id="hibah-grid" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- 1 -->
+        <article data-jenis="Penelitian" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hibah-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md">Penelitian</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-md">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Hibah Riset Terapan Energi Terbarukan</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pemberi Dana: Kemendikbudristek (DRTPM)</p>
+          </header>
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Dana</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-bold tabular-nums">Rp 150.000.000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Batas Pendaftaran</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-bold">15 Maret 2027</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article data-jenis="Pengabdian" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hibah-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md">Pengabdian</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-md">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Program Kemitraan Masyarakat Desa Pangan Mandiri</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pemberi Dana: LPPM UNC (Dana Internal)</p>
+          </header>
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Dana</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-bold tabular-nums">Rp 45.000.000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Batas Pendaftaran</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-bold">28 Maret 2027</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article data-jenis="Penelitian" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hibah-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md">Penelitian</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-md">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Hibah Penelitian Dasar Unggulan Perguruan Tinggi</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pemberi Dana: Kemendikbudristek (DRTPM)</p>
+          </header>
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Dana</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-bold tabular-nums">Rp 120.000.000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Batas Pendaftaran</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-bold">10 April 2027</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article data-jenis="Pengabdian" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hibah-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md">Pengabdian</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-md">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Penerapan Teknologi Tepat Guna UMKM Pesisir</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pemberi Dana: Kementerian Kelautan &amp; LPPM UNC</p>
+          </header>
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Dana</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-bold tabular-nums">Rp 65.000.000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Batas Pendaftaran</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-bold">22 April 2027</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article data-jenis="Penelitian" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hibah-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md">Penelitian</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-md">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Riset Kolaborasi Internasional Bio-Material</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pemberi Dana: BRIN — Dana Riset Nasional</p>
+          </header>
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Dana</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-bold tabular-nums">Rp 250.000.000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Batas Pendaftaran</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-bold">5 Mei 2027</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article data-jenis="Pengabdian" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hibah-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md">Pengabdian</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-md">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Pendampingan Digitalisasi Koperasi Pertanian</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pemberi Dana: LPPM UNC &amp; Pemprov Jawa Barat</p>
+          </header>
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Dana</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-bold tabular-nums">Rp 35.000.000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Batas Pendaftaran</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-bold">18 Mei 2027</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Shell parity with Beranda) -->
+  <footer class="bg-light-primary text-light-on-primary border-t-4 border-accent">
+    <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-5 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">LPPM Universitas Nusantara Cendekia</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container max-w-prose">
+          Gedung Pusat Riset &amp; Inovasi Lt. 2, Jl. Pendidikan Raya No. 45, Kota Cendekia 40132.
+        </p>
+      </div>
+      <div class="col-span-4 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Tautan Cepat</span>
+        <a href="#hibah" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary">Daftar Hibah Penelitian &amp; Pengabdian</a>
+        <a href="#pengumuman" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary">Pengumuman &amp; Jadwal Evaluasi</a>
+        <a href="#login-admin" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary">Portal Masuk Admin</a>
+      </div>
+      <div class="col-span-3 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Kontak Resmi</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">lppm@unc.ac.id</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">(022) 250-4418</span>
+      </div>
+    </div>
+    <div class="border-t border-light-tertiary">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">&copy; 2027 LPPM Universitas Nusantara Cendekia. Seluruh hak cipta dilindungi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterHibah(kategori) {
+      const cards = document.querySelectorAll('.hibah-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      let count = 0;
+      cards.forEach((card) => {
+        const match = kategori === 'Semua' || card.dataset.jenis === kategori;
+        card.hidden = !match;
+        if (match) count++;
+      });
+      buttons.forEach((btn) => {
+        const active = btn.dataset.filter === kategori;
+        btn.className = active
+          ? 'filter-btn px-gutter-lg py-gutter-sm rounded font-label text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'filter-btn px-gutter-lg py-gutter-sm rounded font-label text-label-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-primary-container transition-colors duration-state-change';
+      });
+      document.getElementById('hibah-count').textContent = 'Menampilkan ' + count + ' skema hibah';
+    }
+  </script>
+</body>
+</html>

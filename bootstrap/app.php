@@ -15,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: ['*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
-        );
+                $exceptions->report(function (\Throwable $e) {
+            error_log('PENYEBAB: ' . substr($e->getMessage(), 0, 300));
+        });
     })->create();

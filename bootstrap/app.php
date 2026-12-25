@@ -14,8 +14,5 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // sementara, buat lihat penyebab error
-        $exceptions->render(function (\Throwable $e) {
-            return response('PENYEBAB: ' . substr($e->getMessage(), 0, 300), 500);
-        });
+        //
     })->create();
